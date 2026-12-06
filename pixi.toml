@@ -60,3 +60,11 @@ default = { solve-group = "main" }
 
 # Includes `default` + `dev` features in the same solve group
 dev = { features = ["dev"], solve-group = "main" }
+
+[tasks]
+generate = {
+  args = ["edition"],
+  cmd = "bash convert_notebooks.sh {{ edition }}",
+  cwd = "scripts",
+  default-environment = "dev"
+}
