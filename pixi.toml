@@ -51,9 +51,20 @@ pyepsg = "*"
 [feature.dev.dependencies]
 jupytext = ">=1.19.6,<2"
 
+[feature.dev.pypi-dependencies]
+nbtutor = { git = "https://github.com/jorisvandenbossche/nbtutor.git" }
+
 [environments]
 # Includes `default` feature with [dependencies] implicitly
 default = { solve-group = "main" }
 
 # Includes `default` + `dev` features in the same solve group
 dev = { features = ["dev"], solve-group = "main" }
+
+[tasks]
+generate = {
+  args = ["edition"],
+  cmd = "bash convert_notebooks.sh {{ edition }}",
+  cwd = "scripts",
+  default-environment = "dev"
+}
