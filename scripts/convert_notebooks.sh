@@ -24,8 +24,11 @@ git clone --depth 1 https://github.com/plovercode/course-python-geospatial.git c
 # copying all necessary files to the course directory
 echo ""
 echo "-- Copying files to $COURSE_DIR"
+rm -r $COURSE_DIR/_solved/*.ipynb
 cp course-python-geospatial-clean/notebooks/*.ipynb $COURSE_DIR/_solved/
+rm -r $COURSE_DIR/notebooks/*
 cp course-python-geospatial-clean/notebooks/data/ $COURSE_DIR/notebooks/ -r
+rm -r $COURSE_DIR/img/*
 cp course-python-geospatial-clean/img/ $COURSE_DIR/ -r
 cp course-python-geospatial-clean/environment.yml $COURSE_DIR/
 cp course-python-geospatial-clean/check_environment.py $COURSE_DIR/
@@ -93,6 +96,9 @@ echo ""
 echo "-- Committing changes"
 cd ../../$COURSE_DIR
 git checkout -b update-$1
+# explicitly add in case of new files
+git add .
+
 git commit -am "$1 edition - update materials"
 
 echo ""
@@ -102,4 +108,4 @@ echo "   cd $(pwd)"
 echo ""
 echo "   Remember to push the changes to GitHub:"
 echo ""
-echo "   git push origin main:update-$1"
+echo "   git push origin HEAD:update-$1"
