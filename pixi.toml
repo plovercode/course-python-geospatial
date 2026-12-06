@@ -51,6 +51,9 @@ pyepsg = "*"
 [feature.dev.dependencies]
 jupytext = ">=1.19.6,<2"
 
+[feature.dev.pypi-dependencies]
+nbtutor = { git = "https://github.com/jorisvandenbossche/nbtutor.git" }
+
 [environments]
 # Includes `default` feature with [dependencies] implicitly
 default = { solve-group = "main" }
